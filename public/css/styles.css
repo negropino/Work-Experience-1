@@ -218,10 +218,6 @@ img {
   gap: 0;
 }
 
-.site-header--home .nav-links li {
-  min-width: 0;
-}
-
 .site-header--home .nav-links a {
   display: block;
   padding: 0 14px;
@@ -253,6 +249,7 @@ img {
 
 .hero-text {
   flex: 1;
+  min-width: 0;
 }
 
 .hero-text .lead {
@@ -267,8 +264,10 @@ img {
 }
 
 .hero-media {
-  width: 600px;
-  flex-shrink: 0;
+  width: auto;
+  flex: 0 1 600px;
+  min-width: 0;
+  max-width: 53%;
 }
 
 .hero-image {
@@ -755,6 +754,49 @@ img {
   padding-top: 24px;
 }
 
+@media (max-width: 1000px) {
+  .site-header--home .container {
+    flex-wrap: wrap;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .site-header--home nav {
+    width: 100%;
+  }
+
+  .site-header--home .nav-links {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .site-header--home .nav-links li {
+    min-width: auto;
+  }
+
+  .site-header--home .nav-links a {
+    padding: 8px 0;
+    white-space: normal;
+  }
+
+  .site-header--home .nav-links .btn {
+    margin-left: 0;
+  }
+
+  .hero-inner {
+    gap: 32px;
+  }
+
+  .hero-text {
+    overflow-wrap: break-word;
+  }
+
+  .card-grid,
+  .playbook-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 768px) {
   h1 {
     font-size: 40px;
@@ -768,6 +810,26 @@ img {
     padding: 64px 0;
   }
 
+  .site-header .container {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .hero-inner {
+    flex-direction: column-reverse;
+    gap: 32px;
+  }
+
+  .hero-text,
+  .hero-media {
+    flex: none;
+    width: 100%;
+  }
+
+  .hero-media {
+    max-width: 100%;
+  }
+
   .feature-row {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -776,10 +838,6 @@ img {
 
   .feature-row--reverse .feature-media {
     order: 0;
-  }
-
-  .card-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
 
   .contact-layout {
@@ -792,13 +850,16 @@ img {
   }
 }
 
+@media (max-width: 600px) {
+  .card-grid,
+  .playbook-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 480px) {
   h1 {
     font-size: 34px;
-  }
-
-  .card-grid {
-    grid-template-columns: 1fr;
   }
 
   .cta-body {
